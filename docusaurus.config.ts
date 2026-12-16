@@ -4,6 +4,12 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+function filenameLabel(name: string): string {
+  return name
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
 const config: Config = {
   title: "AI Slops Wiki",
   tagline: "AI Slops Wiki",
@@ -41,6 +47,40 @@ const config: Config = {
       {
         docs: {
           sidebarPath: "./sidebars.ts",
+          async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
+            // Root-level docs belong to Wiki; each section generates its own tree.
+            const docs = args.item.dirName === "."
+              ? args.docs.filter((doc) => doc.sourceDirName === ".")
+              : args.docs;
+            const items = await defaultSidebarItemsGenerator({
+              ...args,
+              docs: docs.map((doc) => {
+                const filename = args.numberPrefixParser(
+                  doc.source.split("/").pop()!.replace(/\.mdx?$/, ""),
+                ).filename;
+                return {
+                  ...doc,
+                  frontMatter: {
+                    ...doc.frontMatter,
+                    sidebar_label: doc.frontMatter.sidebar_label ??
+                      (filename === "index" ? "Overview" : filenameLabel(filename)),
+                  },
+                };
+              }),
+            });
+
+            function formatCategories(sidebar: typeof items): typeof items {
+              return sidebar.map((item) => item.type === "category"
+                ? {
+                    ...item,
+                    label: filenameLabel(item.label),
+                    items: formatCategories(item.items),
+                  }
+                : item);
+            }
+
+            return formatCategories(items);
+          },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
@@ -83,9 +123,15 @@ const config: Config = {
       items: [
         {
           type: "docSidebar",
-          sidebarId: "tutorialSidebar",
+          sidebarId: "wikiSidebar",
           position: "left",
-          label: "Tutorial",
+          label: "Wiki",
+        },
+        {
+          type: "docSidebar",
+          sidebarId: "gameModsSidebar",
+          position: "left",
+          label: "Game Mods",
         },
         { to: "/blog", label: "Blog", position: "left" },
       ],
@@ -97,8 +143,8 @@ const config: Config = {
           title: "Docs",
           items: [
             {
-              label: "Tutorial",
-              to: "/docs/intro",
+              label: "Wiki",
+              to: "/docs/",
             },
           ],
         },

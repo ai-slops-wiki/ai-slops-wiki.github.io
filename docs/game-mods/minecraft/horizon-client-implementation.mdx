@@ -1,0 +1,89 @@
+# Horizon: Minecraft, Now With a Second Minecraft to Maintain
+
+_A satirical dispatch from the Department of Making the Same Cube Again._
+
+At last, someone has identified Minecraft's fundamental problem: when you punch a tree, somewhere in the building a [Java](https://en.wikipedia.org/wiki/Java) is happening. This is unacceptable. Trees should be punched using [Rust](https://en.wikipedia.org/wiki/Corrosion), a language whose name guarantees that your software will age beautifully in the rain.
+
+Enter [Horizon](https://github.com/horizon-rust/horizon), which describes itself as Minecraft 26.3 rebuilt in Rust. Same blocks. Same creepers. A fresh opportunity to discover every [edge case](https://en.wikipedia.org/wiki/Edge_of_the_world) that the original game accumulated while you were busy enjoying it.
+
+The name is excellent. A horizon is something you can see, walk toward, and never quite reach. This is also a promising description of [feature parity](https://en.wikipedia.org/wiki/Zeno%27s_paradoxes).
+
+## The bottleneck is obviously the file extension
+
+In the imaginary sales meeting for every rewrite, a developer opens a profiler, sees a complicated collection of expensive operations, and immediately concludes that the problem is [coffee](https://en.wikipedia.org/wiki/Coffee).
+
+Why investigate chunk generation, allocations, draw calls, synchronization, or the particular thing taking too long? The source files end in `.java`. Case closed. Bring in the [exorcist](https://en.wikipedia.org/wiki/Exorcism).
+
+Java's HotSpot VM can [compile frequently executed bytecode into native machine code](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html). Unfortunately, this machine code has not completed the necessary [naturalization ceremony](https://en.wikipedia.org/wiki/Naturalization), so it remains spiritually interpreted. Rust's machine code has a little passport and is therefore faster at [customs](https://en.wikipedia.org/wiki/Customs).
+
+Sure, a different implementation can improve performance. But you have to improve the implementation. Replacing a language name in the announcement is an optimization of the [announcement](https://en.wikipedia.org/wiki/Town_crier).
+
+The CPU does not stop halfway through a frame to ask whether the author has accepted the [borrow checker](https://en.wikipedia.org/wiki/Library_circulation) as their personal savior.
+
+## The benchmark has entered the witness protection program
+
+Horizon's [README](https://github.com/horizon-rust/horizon/blob/main/README.md) advertises 3.5 times faster startup and 38% more FPS than its modded Java comparison, with a Ryzen 7 9800X3D and RTX 5080 specified beneath the banner. These are the project's reported figures, not measurements performed for this page.
+
+That qualification is terribly inconvenient. The proper social-media procedure is to crop out the [fine print](https://en.wikipedia.org/wiki/Microprinting), enlarge the number, and declare the entire JVM guilty of [loitering](https://en.wikipedia.org/wiki/Loitering).
+
+A benchmark describes a workload on a particular setup. A screenshot of a benchmark describes a workload on a particular setup after somebody has added a fire emoji. Neither is a royal decree that every Minecraft player must surrender their [installation](https://en.wikipedia.org/wiki/Installation_art).
+
+Ask about the world, settings, frame times, memory, and whether the comparison does the same work. Watch the conversation suddenly acquire the [render distance](https://en.wikipedia.org/wiki/Myopia) of a damp sock.
+
+Here is this page's entirely fictional benchmark:
+
+| Workload                                      | Result                                  |
+| --------------------------------------------- | --------------------------------------- |
+| Launching a favorite modpack                  | Awaiting an ecosystem migration meeting |
+| Explaining that Rust is fast                  | 40,000 frames per sentence              |
+| Reproducing one peculiar redstone interaction | One geological epoch                    |
+| Posting a graph without its settings          | Instant                                 |
+
+All results were obtained on a [potato](https://en.wikipedia.org/wiki/Potato), cooled by [confirmation bias](https://en.wikipedia.org/wiki/Confirmation_bias). The potato refused peer review.
+
+## Please port your childhood
+
+The README also offers [Horizon's own mod system](https://github.com/horizon-rust/horizon/blob/main/README.md), including zoom and a minimap, and an API for making mods. Lovely. The immediate reward for rewriting the game is the opportunity to rewrite things around the game too.
+
+Your favorite modpack is no longer merely a collection of things you play. It is a [stakeholder](https://en.wikipedia.org/wiki/Tent_stake) in an exciting migration initiative. Please ask its maintainers to spend their weekends helping a language change achieve [product-market fit](https://en.wikipedia.org/wiki/Square_peg_in_a_round_hole).
+
+To be precise, Horizon's [contribution guide](https://github.com/horizon-rust/horizon/blob/main/CONTRIBUTING.md#vendor-libraries-and-java-mods) does describe an optional JVM bridge for running Java mods. It says the bridge stays a separate download and requires performance comparisons before leaving beta.
+
+This is a magnificent plot twist. Java has been escorted out of the building, then invited back through the loading dock wearing a visitor badge marked [interop](https://en.wikipedia.org/wiki/Diplomatic_immunity).
+
+Every bridge deserves testing. Every ecosystem deserves respect. Every triumphant announcement that we have finally escaped the JVM deserves a small pause while the JVM finds a [parking space](https://en.wikipedia.org/wiki/Parking).
+
+## Meet the new Minecraft, carefully consulting the old Minecraft
+
+The actual hard part is making the replacement behave correctly. Horizon's [parity workflow](https://github.com/horizon-rust/horizon/blob/main/CONTRIBUTING.md#vanilla-first-then-better) compares Rust probes with Java oracles against the game. The guide tells contributors to read vanilla code first and care about details down to the order of random calls.
+
+This is useful engineering. It also means Java remains in the room as the person who knows where the [light switches](<https://en.wikipedia.org/wiki/Clapper_(sound-activated_switch)>) are.
+
+Even the [Cargo configuration](https://github.com/horizon-rust/horizon/blob/main/Cargo.toml) relaxes several Clippy lints because ports mirror Java signatures, index loops, and nested generic types. We have liberated Minecraft from Java by preserving its [customs and traditions](https://en.wikipedia.org/wiki/Folklore) in another alphabet.
+
+Meanwhile, the [build prerequisites](https://github.com/horizon-rust/horizon/blob/main/CONTRIBUTING.md#build-it) include JDK 25. That is for development tools, but it does give the revolution a wonderful opening line: please install Java so we can demonstrate our independence from Java.
+
+A villager does not care which compiler produced its indecision. It cares whether the bell, bed, pathfinding, and trading work. Your iron farm has no opinion on [memory safety](https://en.wikipedia.org/wiki/Amnesia). It has a very strong opinion on producing iron.
+
+## The token-powered industrial revolution
+
+Horizon has a [CLAUDE.md](https://github.com/horizon-rust/horizon/blob/main/CLAUDE.md) with instructions for agents, and its contribution process explicitly accommodates them. This is not evidence that every line is machine-written. It is evidence that the factory has an entrance for [forklifts](https://en.wikipedia.org/wiki/Forklift).
+
+The fantasy of the LLM rewrite is that code volume is the scarce resource. Feed the model the old thing, ask for the new thing, and watch an entire [civilization](https://en.wikipedia.org/wiki/Ant_colony) emerge from the context window. Surely correctness will be included somewhere between the fourth helper crate and the seventh reassuring comment.
+
+Then a player opens a door, a mob makes a decision, a packet arrives late, and reality submits a [pull request](https://en.wikipedia.org/wiki/Tug_of_war).
+
+Generating code gets cheaper. Establishing that it does the right thing still involves the right thing. A thousand green checks can coexist with a very confused [chicken](https://en.wikipedia.org/wiki/Chicken).
+
+So yes, build the Rust Minecraft. Measure it. Test it. Make it worth using. Just spare us the ceremony in which changing the compiler becomes proof that everyone maintaining the existing game was an idiot.
+
+The block is still a block. The player still wants their mods. And the horizon still looks suspiciously like next week's [maintenance backlog](https://en.wikipedia.org/wiki/Sisyphus).
+
+## References, for readers still capable of clicking
+
+- [Horizon repository and README](https://github.com/horizon-rust/horizon) — project claims and advertised features.
+- [Horizon contribution guide](https://github.com/horizon-rust/horizon/blob/main/CONTRIBUTING.md) — parity, build prerequisites, and the optional JVM bridge.
+- [Stop rewriting Minecraft stuff with LLM — cubk](https://cubk.cn/articles/stop-rewriting-minecraft-stuff-with-llm) — inspiration for the rant and the deliberately unhelpful links; this is an original English satire, not a translation.
+- [A duck](https://en.wikipedia.org/wiki/Duck) — independent technical oversight.
+
+Project details checked on December 16, 2026. The potato benchmark remains fictional.
