@@ -2,4 +2,4 @@
 
 ## Minecraft
 
-- [Horizon (Client Implementation)](./minecraft/horizon-client-impl.mdx)
+- [Horizon (Client Implementation)](./minecraft/horizon-client-implementation.mdx)

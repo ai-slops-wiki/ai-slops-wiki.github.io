@@ -5,15 +5,15 @@ This website is built using [Docusaurus](https://docusaurus.io/), a modern stati
 ## Installation
 
 ```bash
-npm install
+pnpm install --frozen-lockfile
 ```
 
-**Note**: feel free to use the package manager of your choice.
+Use Node.js 24 and pnpm 10 to match the deployment workflow.
 
 ## Local Development
 
 ```bash
-npm run start
+pnpm run start
 ```
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
@@ -21,23 +21,34 @@ This command starts a local development server and opens up a browser window. Mo
 ## Build
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
 ## Deployment
 
-Using SSH:
+Create a public repository named **ai-slops-wiki.github.io** owned by the
+**ai-slops-wiki** organization. Push this entire project to
+`ai-slops-wiki/ai-slops-wiki.github.io`.
+
+For this checkout, which currently uses `master`:
 
 ```bash
-USE_SSH=true npm run deploy
+git remote add origin git@github.com:ai-slops-wiki/ai-slops-wiki.github.io.git
+git add .
+git commit -m "Set up GitHub Pages deployment"
+git push -u origin master
 ```
 
-Not using SSH:
+In the repository's **Settings → Pages → Build and deployment**, set **Source**
+to **GitHub Actions**. If the first workflow ran before Pages was enabled, rerun
+it from the **Actions** tab.
 
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
+The workflow in `.github/workflows/deploy.yml` installs dependencies from
+`pnpm-lock.yaml`, builds Docusaurus, and publishes `build/` on every push to
+`main` or `master`. You can also run it manually from the **Actions** tab.
 
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+The published site is **https://ai-slops-wiki.github.io/**. The Docusaurus
+configuration uses that URL with `baseUrl: '/'`, so the site is served at the
+organization's root URL.
